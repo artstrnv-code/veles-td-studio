@@ -60,3 +60,11 @@ Desktop.ini
 .env
 .env.*
 !.env.example
+
+*.md
+
+!/README.md
+!/CHANGELOG.md
+!/THIRD_PARTY_NOTICES.md
+!/LICENSE.md
+!/docs/**/*.md
