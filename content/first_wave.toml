@@ -1,0 +1,19 @@
+# Deterministic hand-authored wave example. No procedural enemy generation.
+id = "example:first_wave"
+
+[[waves]]
+at_seconds = 0.0
+[[waves.spawns]]
+definition = "base:browncoat"
+x = 900.0
+y = 700.0
+count = 1
+
+[[waves]]
+at_seconds = 4.0
+[[waves.spawns]]
+definition = "base:browncoat"
+x = 900.0
+y = 600.0
+count = 3
+interval_seconds = 1.0

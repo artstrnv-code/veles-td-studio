@@ -1,0 +1,12 @@
+# Fictional hybrid, demonstrates percent resistance and vulnerability.
+id = "example:resistant_zombie"
+tags = ["plant", "zombie", "hybrid"]
+
+[stats]
+hp = 190
+damage = 10
+speed = 30
+
+[resistances]
+electric = 100
+fire = -150

@@ -1,0 +1,8 @@
+faction = "zombies"
+id = "base:browncoat"
+tags = ["zombie", "basic"]
+
+[stats]
+hp = 190.0
+damage = 10.0
+speed = 30.0

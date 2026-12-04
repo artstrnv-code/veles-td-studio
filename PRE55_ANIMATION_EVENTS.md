@@ -1,0 +1,9 @@
+# pre55 — Animation events for Lua
+
+The existing PAM player emits authored frame commands and now also emits `__finished` once when a non-looping clip reaches its stop or segment end. Loops do not emit completion. `__finished.payload` is the decimal start-frame index; `frame` is the absolute, zero-based frame. Catalog `frame_events` can define additional markers without changing the original PAM JSON.
+
+Script dispatch transfers the existing animation event queue into the ordered game-event batch. Lua may subscribe globally using `engine.on("animation_signal", function(e) ... end)` or define a per-entity `on_animation(ctx)` hook in a reusable component. Context fields: `id`, `object`, `tick`, `dt`, `type`, `name`, `payload`, `frame`. Completion and frame events are delivered even for dead actors, while `on_update` remains active-only. Headless non-scripted Rust callers retain `Game::drain_animation_events`; scripted dispatch consumes this queue.
+
+`engine.set_animation_state(id, state, looping)` queues a logical state change through GameApi. Use catalog `[animation.states]`; unlike raw clip playback, the state controller understands one-shot actions and terminal states. `engine.object_state[id]` is a detached snapshot with `alive`, `x`, `y`, `damage`, optional `animation_state`, `frame`, `playing`, and optional `target` (first candidate from the object's configured targeting profile). The target query applies built-in geometry, faction and health filters; it does not execute custom automatic-weapon predicates. Snapshot reads observe the dispatch boundary, not commands queued earlier in the same batch.
+
+No new dependencies. Checkpoint layout/version unchanged; the event enum has an additive variant. Older checkpoint readers will not recognize the new event variant if present in a pending batch.

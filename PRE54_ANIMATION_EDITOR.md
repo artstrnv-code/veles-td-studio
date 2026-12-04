@@ -1,0 +1,9 @@
+# pre54 — Animation Editor
+
+Launch `cargo run --no-default-features --features creator --bin veles-creator`. Open `projects/creator_demo`, select `entities/shooter.toml`, then click Animations. The window uses the project presentation catalog and atlas, with no game simulation or Lua callbacks. Select either an entity profile (catalog entry) or a raw decoded `.pam.json` asset. Entity profiles preserve catalog visibility and the initial clip; raw files have no entity visibility profile. Project presentation manifests must exist and be valid; selected raw PAM data needs matching atlas entries to draw.
+
+Controls: choose a clip or All frames; Play/Pause, Restart clip, previous/next frame, frame slider, Loop, playback speed, view zoom, dragging to pan, Reset view. Scrubbing pauses playback and does not emit gameplay events. Frame indices are zero-based. The editor reuses `AnimationPlayer::render_sprites` and the pre52 affine mesh renderer; no second PAM implementation. Closing/reopening Animations reloads saved project data. It is an editor window inside Creator; the existing game Preview remains a separate process.
+
+Entity scale and Origin X/Y modify presentation only. The blue crosshair marks the entity anchor. Apply to entity TOML changes the open entity draft (preserves other TOML fields, normalizes formatting/comments); Ctrl+S / Save persists it. Raw PAM files have no target entity and cannot apply entity settings. Zoom/pan/playback changes are transient. Use the normal Preview to see a saved result in game context.
+
+API: `AnimationCatalog::preview_player`, `AnimationCatalog::initial_clip`, `creator::with_entity_visual`. No new dependencies, changes to gameplay rules, animation assets, Lua, Checkpoint formats or runtime tick order. This is an animation viewer and presentation-settings editor, not a keyframe authoring tool, atlas packer or binary PAM editor. Normal alpha blending remains the pre52 renderer limitation.

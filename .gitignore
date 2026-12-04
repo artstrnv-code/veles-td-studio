@@ -1,0 +1,62 @@
+# Rust — результаты компиляции
+/target/
+**/target/
+*.rs.bk
+*.pdb
+
+# Экспортированные игры
+/builds/
+/dist/
+/release/
+/releases/
+*.exe
+*.vpak
+
+# Переносимые игровые проекты
+*.vproj
+
+# PvZ — отдельный репозиторий
+/projects/pvz_playtest/
+/projects/pvz_demo/
+
+# Сохранения и пользовательские данные
+**/saves/
+*.save
+*.sav
+
+# Исходные архивы ресурсов
+*.rsb
+*.rsg
+*.zip
+*.7z
+*.rar
+
+# Временные файлы и журналы
+*.tmp
+*.temp
+*.log
+*.bak
+/cache/
+/tmp/
+
+# Python — вспомогательные инструменты
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+.vs/
+
+# Windows и macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Локальные настройки и секреты
+.env
+.env.*
+!.env.example

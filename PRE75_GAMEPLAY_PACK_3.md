@@ -1,0 +1,16 @@
+# pre75 — Gameplay Pack 3: Laser Bean & Tumbleweed
+
+Based on pre74 USABILITY. No change to Core, ECS, public host API, or Creator runtime; Rust changes are the release constant and integration tests. Previous seven level files remain byte-identical. Six zombie definitions opt in to the new impact receiver; their base stats are unchanged. Melee attacks are suppressed during active knockback/stun.
+
+## Content
+- Laser Bean: 200 sun, 150 HP, 40 damage per strike, 2.5 s interval, 5 s recharge. `line_attack.lua` scans the current board row, triggers authored `attack` clip and damages all living hostile targets in front at its `use_action` marker. Armor follows existing typed damage rules. Original attack animation includes the beam; target impact PAM is spawned for each hit.
+- Tumbleweed: 50 sun, 5.5 s recharge, one-use. `launch_once.lua` launches at original `use_action` and releases the occupied cell. `rolling_impact.lua` sweeps the previous-to-current position segment against current hostile positions, remembers hit IDs, alternates diagonal direction, reflects at outer rows, expires beyond the board or six hits. Damage 50; speed 180. Configurable deterministic probabilities: 50% push, 20% stun, 5% lethal hit. Knockback distance 1.5 cells, stun 2 s. Push and stun probabilities are independent on non-lethal hits. `impact_receiver.lua` temporarily owns a target waypoint and speed modifiers, releases them on arrival or timeout. Does not support targets with preexisting waypoint routes. Simultaneous requests for the same target use last queued request. This is a prototype adaptation, not an exact recreation of PvZ2; no extra-ball mechanic, fire interaction or Plant Food yet. Ejection is represented as lethal damage with ordinary death animation, not airborne animation. Hit sweep uses target snapshot positions, not full relative swept physics. Strong chill can shorten knockback before timeout. Placement requires an empty cell using existing inventory placement.
+- Laser Corridor (31 zombies, 4 slots) and Rolling Thunder (50 zombies, 8 slots). Both offer the two new plants; level 09 offers all ten. Mowers shifted left in these new scenes only.
+
+## Original resources
+Extracted PlantLaserBean and PlantTumbleweed Common and 1536 groups directly from the provided split RSB, decoded using existing offline tools. 7 original binary PAMs kept under source_pam; 5 runtime animation profiles added. Standalone laser effect and Tumbleweed fire effect archived but not used; the beam is embedded in the plant attack clip. Original graphics and PAM-based inventory crops, no placeholders.
+
+## Validation
+Lua 5.4 syntax checked and existing mocked tests + new deferred command mock run. 70 TOML files, 768 atlas regions, 18 animation catalog entries and asset/definition references checked. Offline representative poses rendered. Three Rust integration tests authored, not run (Cargo unavailable). Native graphics, gameplay balance, knockback interaction with all enemy speeds and precise visual alignment require local playtest. Original beam length fixed by PAM, not stretched to arbitrary custom board widths.
+
+Launch: `cargo run --no-default-features --features creator --bin veles-creator -- projects/pvz_playtest`. Open `level_08.toml` or `level_09.toml`.

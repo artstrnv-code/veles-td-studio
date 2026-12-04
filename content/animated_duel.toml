@@ -1,0 +1,32 @@
+# Prototype gameplay parameters, not a claim of original PvZ2 balance.
+# Geometry uses the original PAM coordinate space, including its origin offset.
+[ranged]
+clip = "attack"
+idle = "idle"
+event = "use_action"
+socket = "muzzle"
+interval = 1.6
+initial_delay = 0.65
+range = 1000.0
+lane_tolerance = 30.0
+speed = 420.0
+radius = 12.0
+lifetime = 3.0
+kind = "physical"
+
+[melee]
+state = "attack"
+idle = "idle"
+death = "death"
+event = "bite"
+reach = 118.0
+lane_tolerance = 30.0
+kind = "physical"
+
+[ranged_hitbox]
+offset = [200.0, 190.0]
+half_size = [55.0, 55.0]
+
+[melee_hitbox]
+offset = [190.0, 160.0]
+half_size = [65.0, 100.0]

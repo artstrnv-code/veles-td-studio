@@ -1,0 +1,6 @@
+id = "example:counter"
+faction = "neutral"
+script = "scripts/counter.lua"
+[stats]
+hp = 100.0
+speed = 0.0

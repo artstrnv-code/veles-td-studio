@@ -1,0 +1,38 @@
+# Prototype level: values are intentionally editable, not original PvZ2 balance.
+id = "demo:three_waves"
+plant_definition = "base:peashooter"
+zombie_definition = "base:browncoat"
+armored_definition = "base:conehead"
+[board]
+columns = 9
+rows = 5
+left = 55.0
+top = 80.0
+cell_width = 120.0
+cell_height = 112.0
+origin_offset = [200.0, 190.0]
+spawn_x = 1190.0
+[sun]
+initial = 300
+plant_cost = 100
+income = 25
+interval_seconds = 5.0
+
+[[waves]]
+at_seconds = 7.0
+spawns = [
+  { definition = "base:browncoat", lane = 2, count = 1, interval_seconds = 0.0 },
+  { definition = "base:browncoat", lane = 0, count = 1, interval_seconds = 0.0 },
+]
+[[waves]]
+at_seconds = 22.0
+spawns = [
+  { definition = "base:browncoat", lane = 1, count = 1, interval_seconds = 0.0 },
+  { definition = "base:conehead", lane = 2, count = 1, interval_seconds = 0.0 },
+]
+[[waves]]
+at_seconds = 40.0
+spawns = [
+  { definition = "base:browncoat", lane = 3, count = 2, interval_seconds = 5.0 },
+  { definition = "base:conehead", lane = 4, count = 1, interval_seconds = 0.0 },
+]

@@ -1,0 +1,7 @@
+# pre53 — Asset Browser
+
+The Assets tab now navigates the actual `assets/` directory of the selected project. It lists directories first, includes empty directories, paginates at 32 entries, and supports Up / Refresh assets. Select a PNG/JPEG to view it and its dimensions. Thumbnails are decoded lazily per page, reduced to 128 pixels; the selected image is decoded separately. The image inspector accepts PNG and JPEG with a 64 MiB file limit, 8192 pixels per axis, and 32 million pixels total. These are preview limits, not content-import limits.
+
+Import file: enter an existing external file path (including a quoted Windows path) and click Import file. The file is copied into the currently open asset folder, using its original name. Existing files are never overwritten. New folder creates a single subdirectory. Copy project path copies the relative path with forward slashes. Select a TOML file and Open source to edit it. Select a `.pam.json` and Animations to inspect it.
+
+Headless API in `creator::assets`: `asset_entries`, `asset_file`, `import_asset`, `create_asset_folder`. Paths are constrained to the existing assets root, directory symlinks are excluded, and destinations use exclusive creation. File imports do not automatically register textures or animations in manifests. No native file picker, drag-and-drop, deletion or binary PAM conversion was added. Projects without an assets directory must create one first.

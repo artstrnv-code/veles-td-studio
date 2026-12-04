@@ -1,0 +1,8 @@
+faction = "plants"
+id = "base:peashooter"
+tags = ["plant", "peashooter", "appeasemint"]
+
+[stats]
+hp = 300.0
+damage = 20.0
+speed = 0.0

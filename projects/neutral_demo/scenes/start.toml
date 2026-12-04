@@ -1,0 +1,5 @@
+id = "counter_scene"
+[[objects]]
+definition = "example:counter"
+x = 0.0
+y = 0.0

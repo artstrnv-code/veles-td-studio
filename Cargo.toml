@@ -1,0 +1,248 @@
+[package]
+name = "pvz2-engine"
+version = "0.1.0"
+edition = "2024"
+default-run = "pvz2-engine"
+description = "VelesTDstudio data-driven 2D runtime"
+
+[features]
+default = ["pvz-demo"]
+td-toolkit = []
+pvz-demo = ["td-toolkit"]
+graphics = ["dep:bevy"]
+runtime = ["dep:eframe", "dep:image"]
+creator = ["runtime", "dep:rfd"]
+
+[dependencies]
+bevy_ecs = "0.20"
+# Graphics is optional; headless `cargo run` / `cargo test` remain unchanged.
+bevy = { version = "0.20", optional = true, features = ["bevy_ui_widgets"] }
+mlua = { version = "0.12", features = ["lua54", "vendored"] }
+serde = { version = "1", features = ["derive", "rc"] }
+toml = "0.9"
+thiserror = "2"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+semver = "1"
+unicode-casefold = "0.2"
+rfd = { version = "0.15", optional = true }
+
+# The editor is an optional desktop host; no graphics dependency in headless core.
+eframe = { version = "0.31.1", optional = true, default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+image = { version = "0.25", optional = true, default-features = false, features = ["png", "jpeg"] }
+
+[[bin]]
+name = "veles-creator"
+path = "src/bin/creator/main.rs"
+required-features = ["creator"]
+
+[dev-dependencies]
+
+
+[[example]]
+name = "ability_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "animated_combat_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "combat_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "lua_lifecycle_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "lua_path_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "lua_project_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "lua_resilience_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "lua_targeting_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "original_pam_combat"
+required-features = ["pvz-demo", "graphics"]
+
+[[example]]
+name = "pam_catalog_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "pam_peashooter"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "path_trajectory_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "status_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "targeting_demo"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "visual_data_check"
+required-features = ["pvz-demo"]
+
+[[example]]
+name = "visual_demo"
+required-features = ["pvz-demo", "graphics"]
+
+[[example]]
+name = "zombie_pam_visual"
+required-features = ["pvz-demo", "graphics"]
+
+[[test]]
+name = "abilities_events"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "animated_combat"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "animation_controller"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "animation_controls"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "atlas_pre11"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "board_level"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "checkpoints"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "collision_triggers"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "combat"
+required-features = ["pvz-demo"]
+
+
+[[test]]
+name = "equipment"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "foundation"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "interactions_state"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "lifecycle_placement"
+required-features = ["pvz-demo"]
+
+
+[[test]]
+name = "lua_auto_targeting"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "lua_diagnostic_runtime"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "lua_entity_lifecycle"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "lua_movement_trajectory"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "lua_project_loader"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "lua_runtime_stability"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "multi_lane_combat"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "original_pam_combat"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "paid_abilities"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "pam_affine_socket_cone"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "pam_catalog"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "pam_matrix_loop_regression"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "pam_visibility_profiles"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "path_trajectory"
+required-features = ["pvz-demo"]
+
+
+
+
+
+[[test]]
+name = "status"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "targeting"
+required-features = ["pvz-demo"]
+
+[[test]]
+name = "visual"
+required-features = ["pvz-demo"]
+
+[[bin]]
+name = "veles-game"
+path = "src/bin/game/main.rs"
+required-features = ["runtime"]
+
+[[bin]]
+name = "veles-build"
+path = "src/bin/build/main.rs"
+
+[[bin]]
+name = "veles-package"
+path = "src/bin/package/main.rs"

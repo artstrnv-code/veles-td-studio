@@ -1,0 +1,36 @@
+faction = "defenders"
+
+[metadata]
+id = "shooter"
+name = "Shooter"
+inventory = true
+
+[stats]
+hp = 120.0
+damage = 15.0
+
+[targeting.detection]
+kind = "line"
+dx = 1.0
+dy = 0.0
+length = 500.0
+half_width = 28.0
+
+[components.ranged_attack]
+state = "attack"
+marker = "use_action"
+interval_seconds = 1.0
+projectile_speed = 240.0
+projectile_radius = 4.0
+projectile_lifetime = 4.0
+
+[inventory]
+cost = 100
+resource = "sun"
+cooldown = 5.0
+
+[visual]
+scale = 0.45
+origin = [200.0, 190.0]
+
+[components.death]

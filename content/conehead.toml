@@ -1,0 +1,7 @@
+id = "base:conehead"
+faction = "zombies"
+tags = ["zombie", "basic", "armored"]
+[stats]
+hp = 190.0
+damage = 10.0
+speed = 30.0

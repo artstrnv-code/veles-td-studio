@@ -1,0 +1,19 @@
+format = 1
+id = "creator_demo"
+name = "Creator demo"
+tick_hz = 30
+entry_scene = "scenes/first_level.toml"
+
+[[factions]]
+attacker = "defenders"
+target = "attackers"
+allowed = true
+
+[[factions]]
+attacker = "attackers"
+target = "defenders"
+allowed = true
+
+[presentation]
+animation_catalog = "assets/animations/catalog.toml"
+atlas = "assets/animations/atlas.toml"

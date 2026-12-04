@@ -1,0 +1,6 @@
+format = 1
+id = "neutral_demo"
+name = "Neutral runtime example"
+tick_hz = 30
+definitions = ["content/counter.toml"]
+entry_scene = "scenes/start.toml"
