@@ -54,6 +54,7 @@ fn list_bounds_and_navigation() {
     let mut screen=ScreenStack{current:Screen::Playing{world:"w".into(),level:"l".into()}};
     screen.back();assert_eq!(screen.current,Screen::Levels("w".into()));screen.back();assert_eq!(screen.current,Screen::Worlds);screen.back();assert_eq!(screen.current,Screen::Main);
 }
+#[cfg(feature = "pvz-playtest-tests")]
 #[test]
 fn bundled_campaign_references_all_levels() {
     let root=PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("projects/pvz_playtest");

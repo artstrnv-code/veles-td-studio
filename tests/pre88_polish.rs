@@ -23,6 +23,7 @@ fn pointer_modes_share_bounds_but_do_not_share_snapping() {
     assert!(resolve_pointer_target(&grid,PointerTargetMode::World,bounds,f32::NAN,170.).is_none());
 }
 
+#[cfg(feature = "pvz-playtest-tests")]
 #[test]
 fn camera_crop_preserves_authored_grid_and_round_trips() {
     let root=Path::new(concat!(env!("CARGO_MANIFEST_DIR"),"/projects/pvz_playtest"));
@@ -44,6 +45,7 @@ fn camera_crop_preserves_authored_grid_and_round_trips() {
     assert_eq!(SceneDocument::parse("id='legacy'\n").unwrap().camera,CameraView::default());
 }
 
+#[cfg(feature = "pvz-playtest-tests")]
 #[test]
 fn banana_fires_at_the_exact_off_grid_pointer() {
     let root=Path::new(concat!(env!("CARGO_MANIFEST_DIR"),"/projects/pvz_playtest"));

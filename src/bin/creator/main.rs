@@ -28,9 +28,9 @@ fn main() -> eframe::Result<()> {
         return eframe::run_native(strings::PREVIEW_TITLE, options, Box::new(move |cc| Ok(Box::new(preview::Preview::new(cc, root, path)))));
     }
     if args.first().is_some_and(|a| a == "--campaign") {
-        let root = args.get(1).map(PathBuf::from).unwrap_or_else(|| PathBuf::from("projects/pvz_playtest"));
+        let root = args.get(1).map(PathBuf::from).unwrap_or_else(|| PathBuf::from("projects/neutral_demo"));
         return eframe::run_native("VelesTDstudio — Game", options, Box::new(move |cc| Ok(Box::new(campaign_host::CampaignHost::new(cc,root)))));
     }
-    let root = args.first().map(PathBuf::from).unwrap_or_else(|| PathBuf::from("projects/creator_demo"));
+    let root = args.first().map(PathBuf::from).unwrap_or_else(|| PathBuf::from("projects/neutral_demo"));
     eframe::run_native(strings::TITLE, options, Box::new(move |cc| Ok(Box::new(editor::Editor::new(cc, root)))))
 }

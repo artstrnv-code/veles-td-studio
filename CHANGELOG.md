@@ -1,3 +1,11 @@
+# pre92 Stage 3 — Public repository cleanup
+
+- Disable legacy PvZ demo by default and gate local game integration tests.
+- Keep neutral project as the default editor and campaign example.
+- Add neutral VPAK regression and retain the portable VPROJ fixture.
+- Add an additive Git ignore/index cleanup script; local assets and remote license are preserved.
+- Native compilation not verified in the patch environment.
+
 # pre92 — VPROJ foundation (stage 1)
 
 - Add standalone VPROJ packing, validation and extraction CLI.

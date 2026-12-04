@@ -68,3 +68,70 @@ Desktop.ini
 !/THIRD_PARTY_NOTICES.md
 !/LICENSE.md
 !/docs/**/*.md
+
+
+# Internal development reports
+/PRE*.md
+/PRE*.json
+/RELEASE_NOTES*.md
+/TEST_REPORT*.md
+
+# Animation debugging
+/render_reference/
+/content/atlas_debug/
+
+# PvZ-specific extraction scripts
+/tools/extract_pre*_menu.py
+/tools/extract_pre*_map.py
+
+# External game projects
+/projects/pvz_playtest/
+
+# BEGIN VELES PUBLIC REPOSITORY
+/target/
+**/target/
+/builds/
+/dist/
+/release/
+*.exe
+*.pdb
+*.vpak
+*.vproj
+!/tests/fixtures/pre92_python.vproj
+*.rsb
+*.rsg
+*.zip
+*.7z
+*.rar
+**/saves/
+campaign-progress-*.json
+campaign-progress-*.tmp
+*.log
+*.tmp
+*.rs.bk
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+Thumbs.db
+Desktop.ini
+.DS_Store
+/PRE*.md
+/PRE*.json
+/RELEASE_NOTES*.md
+/TEST_REPORT*.md
+/DEV*.md
+/render_reference/
+# Legacy game fixtures: kept locally, not published with the engine.
+/assets/
+/content/
+/scripts/
+/src/board_level.rs
+/projects/pvz_demo/
+/projects/pvz_playtest/
+/projects/creator_demo/
+/tools/extract_pre*_menu.py
+/tools/extract_pre*_map.py
+# END VELES PUBLIC REPOSITORY

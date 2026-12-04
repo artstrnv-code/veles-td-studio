@@ -1,9 +1,0 @@
-id = "demo:scripted_dummy"
-faction = "neutral"
-tags = ["scripted"]
-script = "scripts/scripted_dummy.lua"
-
-[stats]
-hp = 120.0
-damage = 0.0
-speed = 0.0

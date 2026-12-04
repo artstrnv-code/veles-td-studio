@@ -1,8 +1,0 @@
-id = "demo:target_dummy"
-faction = "invaders"
-tags = ["example", "target"]
-
-[stats]
-hp = 100.0
-damage = 0.0
-speed = 0.0

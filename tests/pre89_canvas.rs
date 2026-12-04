@@ -34,6 +34,7 @@ fn canvas_transform_bounds_and_hit_testing() {
     near(fit.padding()[0],200.);
 }
 
+#[cfg(feature = "pvz-playtest-tests")]
 #[test]
 fn campaign_maps_cover_all_existing_levels() {
     let campaign=Campaign::load(root()).unwrap();
@@ -53,6 +54,7 @@ fn campaign_maps_cover_all_existing_levels() {
     old.validate(root()).unwrap();
 }
 
+#[cfg(feature = "pvz-playtest-tests")]
 #[test]
 fn ankylosaurus_hit_has_intermediate_positions() {
     let mut r=ProjectRuntime::load_with_scene(root(),Some(Path::new("scenes/level_27.toml")),false).unwrap();

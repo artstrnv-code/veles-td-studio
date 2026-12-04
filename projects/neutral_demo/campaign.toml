@@ -1,0 +1,12 @@
+format = 1
+id = "neutral_demo"
+title = "Veles Neutral Demo"
+
+[[worlds]]
+id = "demo"
+name = "Demo"
+
+[[worlds.levels]]
+id = "start"
+name = "Counter scene"
+scene = "scenes/start.toml"

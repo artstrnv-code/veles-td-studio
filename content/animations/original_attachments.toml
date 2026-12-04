@@ -1,7 +1,0 @@
-# Generic PAM sockets. Coordinates are relative to the visible nested sprite's
-# source image, and follow its complete animated affine transform.
-[[attachment]]
-definition = "base:peashooter"
-name = "muzzle"
-sprite = "peashooter_mouth"
-point = [1.08, 0.50]

@@ -78,6 +78,10 @@ fn declared_layers_order_and_legacy_defaults() {
     assert_eq!(RenderKey::new(Some(&actors),0,20.,1,2).compare(&RenderKey::new(Some(&actors),0,20.,2,1)),Ordering::Less);
     let flat=RenderLayer{priority:100,sort_y:false};
     assert_eq!(RenderKey::new(Some(&flat),0,999.,0,9).compare(&RenderKey::new(Some(&flat),0,-999.,1,1)),Ordering::Less);
+}
+#[cfg(feature = "pvz-playtest-tests")]
+#[test]
+fn playtest_spikes_render_below_actors() {
     let root=Path::new(concat!(env!("CARGO_MANIFEST_DIR"),"/projects/pvz_playtest"));
     let m=ProjectManifest::from_toml(&std::fs::read_to_string(root.join("project.toml")).unwrap()).unwrap();
     assert!(m.render_layers["ground_objects"].priority<m.render_layers["actors"].priority);
@@ -88,6 +92,7 @@ fn declared_layers_order_and_legacy_defaults() {
     }
     assert!(spikes>=2);
 }
+#[cfg(feature = "pvz-playtest-tests")]
 #[test]
 fn campaign_draft_roundtrip_and_validation() {
     let root=Path::new(concat!(env!("CARGO_MANIFEST_DIR"),"/projects/pvz_playtest"));

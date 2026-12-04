@@ -6,9 +6,12 @@ default-run = "pvz2-engine"
 description = "VelesTDstudio data-driven 2D runtime"
 
 [features]
-default = ["pvz-demo"]
+default = []
 td-toolkit = []
 pvz-demo = ["td-toolkit"]
+# Optional integration suites require local game fixtures, not the public repository.
+pvz-playtest-tests = []
+creator-demo-tests = []
 graphics = ["dep:bevy"]
 runtime = ["dep:eframe", "dep:image"]
 creator = ["runtime", "dep:rfd"]
@@ -246,3 +249,83 @@ path = "src/bin/build/main.rs"
 [[bin]]
 name = "veles-package"
 path = "src/bin/package/main.rs"
+
+[[test]]
+name = "animation_timing_pre79"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "creator"
+required-features = ["creator-demo-tests"]
+
+[[test]]
+name = "creator_assets_animation"
+required-features = ["creator-demo-tests"]
+
+[[test]]
+name = "creator_combat_components"
+required-features = ["creator-demo-tests"]
+
+[[test]]
+name = "creator_entity_editor"
+required-features = ["creator-demo-tests"]
+
+[[test]]
+name = "creator_field_layout"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "creator_inventory_view"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "creator_menu_input"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "creator_playtest_tools"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "creator_presentation"
+required-features = ["creator-demo-tests"]
+
+[[test]]
+name = "creator_scene_editor"
+required-features = ["creator-demo-tests"]
+
+[[test]]
+name = "creator_sky_wallnut"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "creator_sunflower"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "gameplay_pack"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "gameplay_pack_2"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "gameplay_pack_3"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "plant_food"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "pre86_primal"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "pvz_playtest"
+required-features = ["pvz-playtest-tests"]
+
+[[test]]
+name = "utility_pack"
+required-features = ["pvz-playtest-tests"]

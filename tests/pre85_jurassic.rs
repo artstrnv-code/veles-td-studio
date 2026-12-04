@@ -45,6 +45,7 @@ fn shift_preserves_identity_health_state_and_occupancy() {
     assert!(g.set_position(a,pos(0.,0.)).is_err());
 }
 fn root()->&'static Path {Path::new(concat!(env!("CARGO_MANIFEST_DIR"),"/projects/pvz_playtest"))}
+#[cfg(feature = "pvz-playtest-tests")]
 #[test]
 fn all_jurassic_levels_load_and_perfumeshroom_is_placeable() {
     for n in 25..=28 {
@@ -54,6 +55,7 @@ fn all_jurassic_levels_load_and_perfumeshroom_is_placeable() {
         assert!(!r.game.contains(id));
     }
 }
+#[cfg(feature = "pvz-playtest-tests")]
 #[test]
 fn hypno_planting_and_consumption_with_and_without_plant_food() {
     for powered in [false,true] {

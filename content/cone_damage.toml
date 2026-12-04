@@ -1,8 +1,0 @@
-# Provisional test balance, not extracted official stats.
-armor_key = "base:cone"
-durability = 370.0
-armor_layers = ["zombie_armor_cone_norm", "zombie_armor_cone_damage_01", "zombie_armor_cone_damage_02"]
-armor_thresholds = [0.66, 0.33]
-body_threshold = 0.5
-body_intact = ["zombie_arm_outer_upper", "zombie_arm_outer_lower", "zombie_hand_outer_01", "zombie_hand_outer_02", "zombie_hand_outer_03"]
-body_damaged = ["zombie_arm_outer_upper_bone"]

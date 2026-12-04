@@ -1,4 +1,4 @@
-# Run from any working directory. Stop on the first failing Cargo invocation.
+# Public-repository checks. Optional game fixtures are not required.
 $ErrorActionPreference = 'Stop'
 function Invoke-CargoCheck {
     param([string[]]$Arguments)
@@ -9,6 +9,6 @@ Push-Location (Join-Path $PSScriptRoot '..')
 try {
     Invoke-CargoCheck -Arguments @('test', '--no-default-features')
     Invoke-CargoCheck -Arguments @('test', '--no-default-features', '--features', 'td-toolkit')
-    Invoke-CargoCheck -Arguments @('test')
-    Invoke-CargoCheck -Arguments @('check', '--features', 'graphics', '--example', 'original_pam_combat')
+    Invoke-CargoCheck -Arguments @('check', '--no-default-features', '--features', 'creator', '--bin', 'veles-creator')
+    Invoke-CargoCheck -Arguments @('check', '--no-default-features', '--features', 'runtime', '--bin', 'veles-game')
 } finally { Pop-Location }

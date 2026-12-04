@@ -58,7 +58,7 @@ pub mod interactions;
 pub mod script_state;
 
 /// Release identifier is distinct from the historical Cargo package version.
-pub const ENGINE_RELEASE: &str = "0.1.0-pre91";
+pub const ENGINE_RELEASE: &str = "0.1.0-pre92-stage3";
 /// Revision of the recommended host-facing API, not the save or manifest format.
 pub const HOST_API_VERSION: u32 = 1;
 pub mod prelude;

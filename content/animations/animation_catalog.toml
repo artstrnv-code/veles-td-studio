@@ -1,7 +1,0 @@
-# pre22: any definition ID can reference an already decoded PAM JSON asset.
-# Entries for zombies can be added without changes to Rust or the renderer.
-[[animation]]
-definition = "base:peashooter"
-pam = "content/animations/peashooter.pam.json"
-initial_clip = "idle"
-looping = true
